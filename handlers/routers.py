@@ -95,17 +95,17 @@ async def city(message: Message):
             sent_photos = []
 
             if temp > 15:
-               photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "sun.png"))
-               sent_photos.append(photo)
+                photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "sun.png"))
+                sent_photos.append(photo)
             elif temp < 15:
-                 photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "sunny.png"))
+                photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "sunny.png"))
                 sent_photos.append(photo)
             if humidity > 70:
-                    photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "rain.png"))
-                   sent_photos.append(photo)
+                photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "rain.png"))
+                sent_photos.append(photo)
             if temp < 2:
-                   photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "snow.png"))
-                  sent_photos.append(photo)
+                photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "snow.png"))
+                sent_photos.append(photo)
 
             weather_text = (
                 f"🌍 {city_name}, {country}\n"
