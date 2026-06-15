@@ -1,3 +1,4 @@
+from pathlib import Path
 from aiogram import Router, F
 from aiogram.types import Message, FSInputFile, ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.filters import Command
@@ -9,6 +10,9 @@ load_dotenv()
 
 router = Router()
 API = "0b847e80500088ff5cdae610f0ea5247"
+
+BASE_DIR = Path(__file__).parent.parent
+IMAGES_DIR = BASE_DIR / "images"
 
 
 @router.message(Command("start"))
@@ -89,18 +93,19 @@ async def city(message: Message):
             country = data["sys"]["country"]
 
             sent_photos = []
+
             if temp > 15:
-                photo = await message.answer_photo(FSInputFile(r"D:\weather_getter_bot\images\sun.png"))
-                sent_photos.append(photo)
-            elif temp < 15:   # elif ishlatildi, aks holda bir nechta rasm ketadi
-                photo = await message.answer_photo(FSInputFile(r"D:\weather_getter_bot\images\sunny.png"))
+               photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "sun.png"))
+               sent_photos.append(photo)
+            elif temp < 15:
+                 photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "sunny.png"))
                 sent_photos.append(photo)
             if humidity > 70:
-                photo = await message.answer_photo(FSInputFile(r"D:\weather_getter_bot\images\rain.png"))
-                sent_photos.append(photo)
+                    photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "rain.png"))
+                   sent_photos.append(photo)
             if temp < 2:
-                photo = await message.answer_photo(FSInputFile(r"D:\weather_getter_bot\images\snow.png"))
-                sent_photos.append(photo)
+                   photo = await message.answer_photo(FSInputFile(IMAGES_DIR / "snow.png"))
+                  sent_photos.append(photo)
 
             weather_text = (
                 f"🌍 {city_name}, {country}\n"
